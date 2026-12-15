@@ -1,0 +1,17 @@
+# Assembly build files
+*.obj
+*.exe
+*.com
+*.lst
+*.map
+*.bak
+
+# Temporary files
+*.tmp
+*.log
+
+# IDE settings
+.vscode/
+
+
+desktop.ini
