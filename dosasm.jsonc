@@ -1,0 +1,21 @@
+{
+    "action": {
+        "copyFileAs": null,
+        "before": [
+            "mount c ${<built-in>/TASM.jsdos}",
+            "mount d ${actionFolder}",
+            "path %path%;c:\\tasm",
+            "d:"
+        ],
+        "run": [
+            "tasm main.asm",
+            "if not errorlevel 1 tlink main.obj",
+            "if not errorlevel 1 main.exe"
+        ],
+        "debug": [
+            "tasm /zi main.asm",
+            "if not errorlevel 1 tlink /v/3 main.obj",
+            "if not errorlevel 1 td main.exe"
+        ]
+    }
+}
