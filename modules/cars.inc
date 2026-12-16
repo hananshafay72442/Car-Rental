@@ -1,7 +1,9 @@
 ; al is the selected car id. si is its array index.
 SelectCar proc
+    mov dx, offset car_msg
     mov bl, '0'
-    mov bh, '4'
+    mov bh, car_count
+    add bh, '0'
     call ReadDigit
     cmp al, 0
     je no_car
@@ -14,11 +16,16 @@ no_car:
     ret
 SelectCar endp
 
-PrintCarName proc
-    ; each name address takes two bytes, so the offsets are 0, 2, 4, 6
+GetCarNameAddress proc
+    ; each name address takes two bytes
     mov bx, si
     add bx, bx
     mov dx, car_names[bx]
+    ret
+GetCarNameAddress endp
+
+PrintCarName proc
+    call GetCarNameAddress
     call PrintMessage
     ret
 PrintCarName endp
@@ -38,7 +45,8 @@ start_car_rows:
     mov dx, bx
     call PrintMessage
     mov si, 0
-    mov cx, 4
+    mov ch, 0
+    mov cl, car_count
 
 next_car:
     mov dx, offset row_msg
@@ -74,9 +82,8 @@ show_status:
     call PrintMessage
     mov dx, offset user_label
     call PrintMessage
-    mov dl, renter[si]
-    add dl, 30h
-    call PrintCharacter
+    mov al, renter[si]
+    call PrintUserId
     jmp finish_row
 
 show_free:

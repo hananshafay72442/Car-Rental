@@ -3,9 +3,8 @@ user_home:
     call ShowScreenTitle
     mov dx, offset user_title
     call PrintMessage
-    mov dl, account
-    add dl, 30h
-    call PrintCharacter
+    mov al, account
+    call PrintUserId
     call ShowCars
 
     mov dx, offset user_msg
@@ -16,7 +15,6 @@ user_home:
     je user_logout
     mov choice, al
 
-    mov dx, offset car_msg
     call SelectCar
     cmp al, 0
     je user_home

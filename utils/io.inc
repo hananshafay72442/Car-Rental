@@ -11,6 +11,8 @@ PrintCharacter proc
 PrintCharacter endp
 
 ShowScreenTitle proc
+    mov ax, 0003h              ; clear the screen in 80-column text mode
+    int 10h
     mov dx, offset screen_title
     call PrintMessage
     mov dx, offset divider_msg
