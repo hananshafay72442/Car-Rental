@@ -1,5 +1,6 @@
 user_menu proc
 user_home:
+    call draw_screen
     mov dx, offset user_title
     call print_msg
     mov dl, account
@@ -47,14 +48,17 @@ rent_car proc
     mov days[si], al
     mov al, account
     mov renter[si], al
+    call draw_screen
     mov dx, offset booked_msg
     call print_msg
     call show_bill
-    ret
+    jmp show_rental_result
 
 already_rented:
     mov dx, offset taken_msg
     call print_msg
+show_rental_result:
+    call pause_screen
 back_to_menu:
     ret
 rent_car endp
@@ -69,16 +73,16 @@ request_return proc
     ; keep the car rented until the admin receives it
     mov pending[si], 1
     mov dx, offset request_msg
-    call print_msg
-    ret
+    jmp show_return_result
 
 not_yours:
     mov dx, offset owner_msg
-    call print_msg
-    ret
+    jmp show_return_result
 
 already_pending:
     mov dx, offset waiting_msg
+show_return_result:
     call print_msg
+    call pause_screen
     ret
 request_return endp

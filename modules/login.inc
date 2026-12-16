@@ -2,6 +2,7 @@ login proc
     mov account, 0
 
 choose_account:
+    call draw_screen
     mov dx, offset login_msg
     mov bl, '0'
     mov bh, '3'
@@ -41,6 +42,7 @@ login_done:
 wrong_pin:
     mov dx, offset wrong_msg
     call print_msg
+    call pause_screen
     jmp choose_account
 login endp
 
@@ -50,8 +52,7 @@ read_pin proc
     mov si, 0
 
 next_digit:
-    mov ah, 08h                ; read a key without displaying it
-    int 21h
+    call read_key
     cmp al, 1bh                ; escape cancels this login
     je pin_done
     cmp al, 08h                ; backspace removes the last digit

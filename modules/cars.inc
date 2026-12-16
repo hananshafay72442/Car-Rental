@@ -26,6 +26,8 @@ print_name endp
 show_cars proc
     mov dx, offset header_msg
     call print_msg
+    mov dx, offset divider_msg
+    call print_msg
     mov si, 0
     mov cx, 4
 
@@ -43,6 +45,8 @@ next_car:
     call print_msg
     mov al, rates[si]
     call print_money
+    mov dx, offset table_gap
+    call print_msg
 
     cmp renter[si], 0
     je show_free
@@ -52,6 +56,8 @@ next_car:
     mov dx, offset pending_msg
 
 show_renter:
+    call print_msg
+    mov dx, offset user_label
     call print_msg
     mov dl, renter[si]
     add dl, 30h
@@ -65,5 +71,7 @@ show_free:
 finish_row:
     inc si
     loop next_car
+    mov dx, offset divider_msg
+    call print_msg
     ret
 show_cars endp

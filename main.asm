@@ -19,6 +19,8 @@
 
 .code
 main proc
+    mov ax, 0003h              ; 80-column text mode
+    int 10h
     mov ax, @data
     mov ds, ax
 

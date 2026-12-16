@@ -1,5 +1,6 @@
 admin_menu proc
 admin_home:
+    call draw_screen
     mov dx, offset admin_title
     call print_msg
     call show_cars
@@ -11,6 +12,9 @@ admin_home:
 
     cmp pending[si], 0
     je no_request
+    call draw_screen
+    mov dx, offset review_msg
+    call print_msg
     call show_bill
 
     mov dx, offset confirm_msg
@@ -25,12 +29,13 @@ admin_home:
     mov renter[si], 0
     mov pending[si], 0
     mov dx, offset returned_msg
-    call print_msg
-    jmp admin_home
+    jmp show_admin_result
 
 no_request:
     mov dx, offset no_request_msg
+show_admin_result:
     call print_msg
+    call pause_screen
     jmp admin_home
 
 admin_logout:
