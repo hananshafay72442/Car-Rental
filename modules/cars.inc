@@ -26,7 +26,16 @@ print_name endp
 show_cars proc
     mov dx, offset header_msg
     call print_msg
-    mov dx, offset divider_msg
+    mov bx, offset customer_divider
+    cmp account, ADMIN_ACCOUNT
+    jne start_car_rows
+    mov dx, offset renter_header
+    call print_msg
+    mov bx, offset divider_msg
+
+start_car_rows:
+    push bx                    ; reuse the table divider after the last row
+    mov dx, bx
     call print_msg
     mov si, 0
     mov cx, 4
@@ -51,11 +60,17 @@ next_car:
     cmp renter[si], 0
     je show_free
     mov dx, offset rented_msg
+    mov bx, offset rented_renter_gap
     cmp pending[si], 0
-    je show_renter
+    je show_status
     mov dx, offset pending_msg
+    mov bx, offset pending_renter_gap
 
-show_renter:
+show_status:
+    call print_msg
+    cmp account, ADMIN_ACCOUNT
+    jne finish_row
+    mov dx, bx
     call print_msg
     mov dx, offset user_label
     call print_msg
@@ -67,11 +82,15 @@ show_renter:
 show_free:
     mov dx, offset free_msg
     call print_msg
+    cmp account, ADMIN_ACCOUNT
+    jne finish_row
+    mov dx, offset free_renter_msg
+    call print_msg
 
 finish_row:
     inc si
     loop next_car
-    mov dx, offset divider_msg
+    pop dx
     call print_msg
     ret
 show_cars endp

@@ -20,14 +20,19 @@
 
     user_title db 0dh, 0ah, "  Rental desk  /  User $"
     admin_title db 0dh, 0ah, "  Returns desk  /  Administrator$"
-    header_msg db 0dh, 0ah, 0dh, 0ah, "  ID   Vehicle            Daily rate    Status             Renter$"
+    header_msg db 0dh, 0ah, 0dh, 0ah, "  ID   Vehicle            Daily rate    Status$"
+    renter_header db "             Renter$"
+    customer_divider db 0dh, 0ah, "  ------------------------------------------------------$"
     row_msg db 0dh, 0ah, "  $"
     gap_msg db "    $"
     rate_gap db "    $"
-    free_msg db "Available          -$"
-    rented_msg db "Rented             $"
-    pending_msg db "Return pending     $"
+    free_msg db "Available$"
+    rented_msg db "Rented$"
+    pending_msg db "Return pending$"
     table_gap db "     $"
+    free_renter_msg db "          -$"
+    rented_renter_gap db "             $"
+    pending_renter_gap db "     $"
     user_label db "User $"
 
     user_msg db 0dh, 0ah, "  1  Rent a car    2  Request return    0  Log out", 0dh, 0ah
