@@ -1,8 +1,8 @@
 ; al is the selected car id. si is its array index.
-select_car proc
+SelectCar proc
     mov bl, '0'
     mov bh, '4'
-    call read_digit
+    call ReadDigit
     cmp al, 0
     je no_car
 
@@ -12,50 +12,50 @@ select_car proc
     dec si
 no_car:
     ret
-select_car endp
+SelectCar endp
 
-print_name proc
+PrintCarName proc
     ; each name address takes two bytes, so the offsets are 0, 2, 4, 6
     mov bx, si
     add bx, bx
     mov dx, car_names[bx]
-    call print_msg
+    call PrintMessage
     ret
-print_name endp
+PrintCarName endp
 
-show_cars proc
+ShowCars proc
     mov dx, offset header_msg
-    call print_msg
+    call PrintMessage
     mov bx, offset customer_divider
-    cmp account, ADMIN_ACCOUNT
+    cmp account, 3
     jne start_car_rows
     mov dx, offset renter_header
-    call print_msg
+    call PrintMessage
     mov bx, offset divider_msg
 
 start_car_rows:
     push bx                    ; reuse the table divider after the last row
     mov dx, bx
-    call print_msg
+    call PrintMessage
     mov si, 0
     mov cx, 4
 
 next_car:
     mov dx, offset row_msg
-    call print_msg
+    call PrintMessage
     mov dx, si
     add dl, '1'
-    call print_char
+    call PrintCharacter
     mov dx, offset gap_msg
-    call print_msg
-    call print_name
+    call PrintMessage
+    call PrintCarName
 
     mov dx, offset rate_gap
-    call print_msg
+    call PrintMessage
     mov al, rates[si]
-    call print_money
+    call PrintMoney
     mov dx, offset table_gap
-    call print_msg
+    call PrintMessage
 
     cmp renter[si], 0
     je show_free
@@ -67,30 +67,30 @@ next_car:
     mov bx, offset pending_renter_gap
 
 show_status:
-    call print_msg
-    cmp account, ADMIN_ACCOUNT
+    call PrintMessage
+    cmp account, 3
     jne finish_row
     mov dx, bx
-    call print_msg
+    call PrintMessage
     mov dx, offset user_label
-    call print_msg
+    call PrintMessage
     mov dl, renter[si]
     add dl, 30h
-    call print_char
+    call PrintCharacter
     jmp finish_row
 
 show_free:
     mov dx, offset free_msg
-    call print_msg
-    cmp account, ADMIN_ACCOUNT
+    call PrintMessage
+    cmp account, 3
     jne finish_row
     mov dx, offset free_renter_msg
-    call print_msg
+    call PrintMessage
 
 finish_row:
     inc si
     loop next_car
     pop dx
-    call print_msg
+    call PrintMessage
     ret
-show_cars endp
+ShowCars endp

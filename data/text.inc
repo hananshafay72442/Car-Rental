@@ -4,7 +4,7 @@
     corolla db "Toyota Corolla $"
     car_names dw offset alto, offset cultus, offset city, offset corolla
 
-    screen_title db 0dh, 0ah, "  CAR RENTAL$"
+    screen_title db 0dh, 0ah, 0dh, 0ah, "  CAR RENTAL$"
     divider_msg db 0dh, 0ah, "  -----------------------------------------------------------------", "$"
     login_msg db 0dh, 0ah, "  Sign in", 0dh, 0ah
               db 0dh, 0ah, "    1  User 1"
@@ -15,7 +15,8 @@
     pin_msg db 0dh, 0ah, "  Enter 4-digit PIN (Esc to go back): $"
     erase_msg db 08h, " ", 08h, "$"
     wrong_msg db 0dh, 0ah, "  Incorrect PIN. Please sign in again.$"
-    cooldown_msg db 0dh, 0ah, "  Too many incorrect PINs. Sign-in will resume in 15 seconds.$"
+    locked_msg db 0dh, 0ah, "  Too many incorrect PINs."
+               db 0dh, 0ah, "  This account is locked until the program restarts.$"
     bye_msg db 0dh, 0ah, "  Goodbye!", 0dh, 0ah, "$"
 
     user_title db 0dh, 0ah, "  Rental desk  /  User $"

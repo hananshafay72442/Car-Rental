@@ -1,11 +1,6 @@
+dosseg
 .model small
 .stack 100h
-
-PIN_LENGTH equ 4
-ACCOUNT_COUNT equ 3
-ADMIN_ACCOUNT equ 3
-MAX_PIN_ATTEMPTS equ 5
-PIN_COOLDOWN_SECONDS equ 15
 
 .data
     account db 0               ; 1 and 2 are users, 3 is the admin
@@ -13,43 +8,42 @@ PIN_COOLDOWN_SECONDS equ 15
     user1_pin db "1234"
     user2_pin db "5678"
     admin_pin db "2468"
-    account_pins dw offset user1_pin, offset user2_pin, offset admin_pin
-    typed_pin db PIN_LENGTH dup(0)
-    failed_pin_attempts db ACCOUNT_COUNT dup(0)
+    typed_pin db 4 dup(0)
+    failed_pin_attempts db 3 dup(0)
+    max_pin_attempts db 5
 
     ; the same index refers to the same car in all four arrays
     rates db 2, 3, 4, 5        ; daily rate in thousands of rupees
     days db 4 dup(0)
-    renter db 4 dup(0)         ; 0 = available, 1 or 2 = user id
+    renter db 4 dup(0)         ; 0 = availab3le, 1 or 2 = user id
     pending db 4 dup(0)        ; 1 = waiting for the admin
 
     include data\text.inc
 
 .code
 main proc
-    mov ax, 0003h              ; 80-column text mode
-    int 10h
     mov ax, @data
     mov ds, ax
 
 login_screen:
-    call login
+    call Login
     cmp account, 0
     je close_program
-    cmp account, ADMIN_ACCOUNT
+    cmp account, 3
     je open_admin
 
-    call user_menu
+    call ShowUserMenu
     jmp login_screen
 
 open_admin:
-    call admin_menu
+    call ShowAdminMenu
     jmp login_screen
 
 close_program:
     mov dx, offset bye_msg
-    call print_msg
-    mov ax, 4c00h
+    call PrintMessage
+    mov al, 0
+    mov ah, 4ch
     int 21h
 main endp
 

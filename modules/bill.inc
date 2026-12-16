@@ -1,27 +1,27 @@
-show_bill proc
+ShowBill proc
     mov dx, offset name_msg
-    call print_msg
-    call print_name
+    call PrintMessage
+    call PrintCarName
 
     mov dx, offset renter_msg
-    call print_msg
+    call PrintMessage
     mov dl, renter[si]
     add dl, 30h
-    call print_char
+    call PrintCharacter
 
     mov dx, offset daily_msg
-    call print_msg
+    call PrintMessage
     mov al, rates[si]
-    call print_money
+    call PrintMoney
 
     mov dx, offset duration_msg
-    call print_msg
+    call PrintMessage
     mov dl, days[si]
     add dl, 30h
-    call print_char
+    call PrintCharacter
 
     mov dx, offset total_msg
-    call print_msg
+    call PrintMessage
 
     ; add the daily rate once for each rental day
     mov ch, 0
@@ -31,6 +31,6 @@ calculate_rent:
     add al, rates[si]
     loop calculate_rent
 
-    call print_money
+    call PrintMoney
     ret
-show_bill endp
+ShowBill endp

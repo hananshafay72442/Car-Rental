@@ -1,69 +1,69 @@
-user_menu proc
+ShowUserMenu proc
 user_home:
-    call draw_screen
+    call ShowScreenTitle
     mov dx, offset user_title
-    call print_msg
+    call PrintMessage
     mov dl, account
     add dl, 30h
-    call print_char
-    call show_cars
+    call PrintCharacter
+    call ShowCars
 
     mov dx, offset user_msg
     mov bl, '0'
     mov bh, '2'
-    call read_digit
+    call ReadDigit
     cmp al, 0
     je user_logout
     mov choice, al
 
     mov dx, offset car_msg
-    call select_car
+    call SelectCar
     cmp al, 0
     je user_home
 
     cmp choice, 1
     je rent
-    call request_return
+    call RequestReturn
     jmp user_home
 
 rent:
-    call rent_car
+    call RentCar
     jmp user_home
 
 user_logout:
     ret
-user_menu endp
+ShowUserMenu endp
 
-rent_car proc
+RentCar proc
     cmp renter[si], 0
     jne already_rented
 
     mov dx, offset days_msg
     mov bl, '0'
     mov bh, '9'
-    call read_digit
+    call ReadDigit
     cmp al, 0
     je back_to_menu
 
     mov days[si], al
     mov al, account
     mov renter[si], al
-    call draw_screen
+    call ShowScreenTitle
     mov dx, offset booked_msg
-    call print_msg
-    call show_bill
+    call PrintMessage
+    call ShowBill
     jmp show_rental_result
 
 already_rented:
     mov dx, offset taken_msg
-    call print_msg
+    call PrintMessage
 show_rental_result:
-    call pause_screen
+    call PauseScreen
 back_to_menu:
     ret
-rent_car endp
+RentCar endp
 
-request_return proc
+RequestReturn proc
     mov al, account
     cmp renter[si], al
     jne not_yours
@@ -82,7 +82,7 @@ not_yours:
 already_pending:
     mov dx, offset waiting_msg
 show_return_result:
-    call print_msg
-    call pause_screen
+    call PrintMessage
+    call PauseScreen
     ret
-request_return endp
+RequestReturn endp

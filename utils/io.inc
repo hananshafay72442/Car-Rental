@@ -1,37 +1,26 @@
-print_msg proc
+PrintMessage proc
     mov ah, 09h
     int 21h
     ret
-print_msg endp
+PrintMessage endp
 
-print_char proc
+PrintCharacter proc
     mov ah, 02h
     int 21h
     ret
-print_char endp
+PrintCharacter endp
 
-draw_screen proc
-    push ds
-    mov ax, 0600h              ; clear the 80x25 text window
-    mov bh, 07h
-    xor cx, cx
-    mov dx, 184fh
-    int 10h
-    mov ah, 02h                ; put the cursor at the top left
-    xor bh, bh
-    xor dx, dx
-    int 10h
-    pop ds
+ShowScreenTitle proc
     mov dx, offset screen_title
-    call print_msg
+    call PrintMessage
     mov dx, offset divider_msg
-    call print_msg
+    call PrintMessage
     ret
-draw_screen endp
+ShowScreenTitle endp
 
-read_key proc
+ReadKeyWithoutEcho proc
 read_console_key:
-    mov ah, 08h
+    mov ah, 08h                ; read a key into AL without showing it
     int 21h
     cmp al, 0                  ; DOS returns extended keys in two reads
     jne console_key_done
@@ -40,22 +29,31 @@ read_console_key:
     jmp read_console_key
 console_key_done:
     ret
-read_key endp
+ReadKeyWithoutEcho endp
 
-pause_screen proc
+PauseScreen proc
     mov dx, offset continue_msg
-    call print_msg
-    call read_key
+    call PrintMessage
+    call ReadKeyWithoutEcho
     ret
-pause_screen endp
+PauseScreen endp
 
 ; dx points to the prompt. bl and bh hold the lowest and highest keys.
-read_digit proc
+ReadDigit proc
     push cx
-    xor cx, cx
-    call print_msg
+    mov cx, 0
+    call PrintMessage
+
 read_menu_key:
-    call read_key
+    mov ah, 01h
+    int 21h
+    cmp al, 0                  ; skip the second byte of an extended key
+    jne check_menu_digit
+    mov ah, 01h
+    int 21h
+    jmp read_menu_key
+
+check_menu_digit:
     cmp al, 0dh
     je read_menu_key
     cmp al, bl
@@ -63,34 +61,27 @@ read_menu_key:
     cmp al, bh
     ja invalid_key
 
-    push dx
-    push ax
-    mov dl, al
-    call print_char
-    pop ax
-    pop dx
     sub al, '0'
     pop cx
     ret
 
 invalid_key:
-    jcxz show_invalid_key
-    jmp read_menu_key
-show_invalid_key:
+    cmp cx, 0
+    jne read_menu_key
     inc cx
     push dx
     mov dx, offset invalid_msg
-    call print_msg
+    call PrintMessage
     pop dx
-    call print_msg
+    call PrintMessage
     jmp read_menu_key
-read_digit endp
+ReadDigit endp
 
 ; al holds the amount in thousands. for example, 12 means Rs. 12,000.
-print_money proc
+PrintMoney proc
     mov bl, al
     mov dx, offset rs_msg
-    call print_msg
+    call PrintMessage
 
     cmp bl, 10
     jb print_ones
@@ -102,13 +93,13 @@ count_tens:
     inc dl
     cmp bl, 10
     jae count_tens
-    call print_char
+    call PrintCharacter
 
 print_ones:
     mov dl, bl
     add dl, 30h
-    call print_char
+    call PrintCharacter
     mov dx, offset zeros_msg
-    call print_msg
+    call PrintMessage
     ret
-print_money endp
+PrintMoney endp

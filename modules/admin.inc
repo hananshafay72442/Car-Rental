@@ -1,26 +1,26 @@
-admin_menu proc
+ShowAdminMenu proc
 admin_home:
-    call draw_screen
+    call ShowScreenTitle
     mov dx, offset admin_title
-    call print_msg
-    call show_cars
+    call PrintMessage
+    call ShowCars
 
     mov dx, offset admin_msg
-    call select_car
+    call SelectCar
     cmp al, 0
     je admin_logout
 
     cmp pending[si], 0
     je no_request
-    call draw_screen
+    call ShowScreenTitle
     mov dx, offset review_msg
-    call print_msg
-    call show_bill
+    call PrintMessage
+    call ShowBill
 
     mov dx, offset confirm_msg
     mov bl, '0'
     mov bh, '1'
-    call read_digit
+    call ReadDigit
     cmp al, 0
     je admin_home
 
@@ -34,10 +34,10 @@ admin_home:
 no_request:
     mov dx, offset no_request_msg
 show_admin_result:
-    call print_msg
-    call pause_screen
+    call PrintMessage
+    call PauseScreen
     jmp admin_home
 
 admin_logout:
     ret
-admin_menu endp
+ShowAdminMenu endp
