@@ -2,17 +2,26 @@
     cultus db "Suzuki Cultus  $"
     city db "Honda City     $"
     corolla db "Toyota Corolla $"
+    car5 db name_width dup(' '), "$"
+    car6 db name_width dup(' '), "$"
+    car7 db name_width dup(' '), "$"
+    car8 db name_width dup(' '), "$"
+    car9 db name_width dup(' '), "$"
     car_names dw offset alto, offset cultus, offset city, offset corolla
+              dw offset car5, offset car6, offset car7, offset car8, offset car9
 
     screen_title db 0dh, 0ah, 0dh, 0ah, "  CAR RENTAL$"
     divider_msg db 0dh, 0ah, "  -----------------------------------------------------------------", "$"
-    login_msg db 0dh, 0ah, "  Sign in", 0dh, 0ah
-              db 0dh, 0ah, "    1  User 1"
-              db 0dh, 0ah, "    2  User 2"
-              db 0dh, 0ah, "    3  Administrator"
-              db 0dh, 0ah, "    0  Exit", 0dh, 0ah
-              db 0dh, 0ah, "  Select account: $"
-    pin_msg db 0dh, 0ah, "  Enter 4-digit PIN (Esc to go back): $"
+    login_header db 0dh, 0ah, "  Sign in", 0dh, 0ah
+                 db 0dh, 0ah, "  Key   Role          Services$"
+    login_rows db 0dh, 0ah, "   1    User          Rent a car or request a return"
+               db 0dh, 0ah, "   2    Admin         Add a car or confirm a return$"
+    exit_row db 0dh, 0ah, "   0    Exit", 0dh, 0ah, "$"
+    login_msg db 0dh, 0ah, "  Select an option: $"
+    user_id_msg db 0dh, 0ah, 0dh, 0ah, "  User ID  (3 digits, Esc to go back): $"
+    admin_id_msg db 0dh, 0ah, 0dh, 0ah, "  Admin ID (3 digits, Esc to go back): $"
+    pin_msg db 0dh, 0ah, "  PIN      (4 digits, Esc to go back): $"
+    bad_id_msg db 0dh, 0ah, "  This ID does not match the selected role.$"
     erase_msg db 08h, " ", 08h, "$"
     wrong_msg db 0dh, 0ah, "  Incorrect PIN. Please sign in again.$"
     locked_msg db 0dh, 0ah, "  Too many incorrect PINs."
@@ -20,7 +29,7 @@
     bye_msg db 0dh, 0ah, "  Goodbye!", 0dh, 0ah, "$"
 
     user_title db 0dh, 0ah, "  Rental desk  /  User $"
-    admin_title db 0dh, 0ah, "  Returns desk  /  Administrator$"
+    admin_title db 0dh, 0ah, "  Rental desk  /  Admin$"
     header_msg db 0dh, 0ah, 0dh, 0ah, "  ID   Vehicle            Daily rate    Status$"
     renter_header db "             Renter$"
     customer_divider db 0dh, 0ah, "  ------------------------------------------------------$"
@@ -38,7 +47,7 @@
 
     user_msg db 0dh, 0ah, "  1  Rent a car    2  Request return    0  Log out", 0dh, 0ah
              db 0dh, 0ah, "  Select an action: $"
-    car_msg db 0dh, 0ah, "  Car ID (1-4, 0 to go back): $"
+    car_msg db 0dh, 0ah, "  Car ID (0 to go back): $"
     days_msg db 0dh, 0ah, "  Rental days (1-9, 0 to go back): $"
     invalid_msg db 0dh, 0ah, "  Invalid choice. Try again.$"
     taken_msg db 0dh, 0ah, "  This car is already rented.$"
@@ -46,8 +55,13 @@
     request_msg db 0dh, 0ah, "  Return requested. Hand the car back to the admin.$"
     waiting_msg db 0dh, 0ah, "  The admin has already received your request.$"
 
-    admin_msg db 0dh, 0ah, "  Review a pending return", 0dh, 0ah
-              db 0dh, 0ah, "  Car ID (1-4, 0 to log out): $"
+    admin_msg db 0dh, 0ah, "  1  Review return    2  Add a car    0  Log out", 0dh, 0ah
+              db 0dh, 0ah, "  Select an action: $"
+    add_title db 0dh, 0ah, "  Add a car  /  Admin", 0dh, 0ah, "$"
+    vehicle_msg db 0dh, 0ah, "  Vehicle name (1-15 chars, Enter to finish, Esc to cancel): $"
+    price_msg db 0dh, 0ah, "  Daily rate in thousands of rupees (1-9, 0 to cancel): $"
+    added_msg db 0dh, 0ah, 0dh, 0ah, "  Car added. New ID: $"
+    full_msg db 0dh, 0ah, "  All nine car IDs are in use.$"
     no_request_msg db 0dh, 0ah, "  No return request for this car.$"
     confirm_msg db 0dh, 0ah, 0dh, 0ah, "  1  Confirm car received    0  Back"
                 db 0dh, 0ah, "  Select an action: $"

@@ -5,9 +5,8 @@ ShowBill proc
 
     mov dx, offset renter_msg
     call PrintMessage
-    mov dl, renter[si]
-    add dl, 30h
-    call PrintCharacter
+    mov al, renter[si]
+    call PrintUserId
 
     mov dx, offset daily_msg
     call PrintMessage
